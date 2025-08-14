@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboVision - 机器人观察管理平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边导航栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>RoboVision</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> 仪表盘</a></li>
+                    <li><a href="#"><i class="fas fa-robot"></i> 机器人管理</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> 数据分析</a></li>
+                    <li><a href="#"><i class="fas fa-map-marked-alt"></i> 路径规划</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> 系统设置</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> 告警中心</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="用户头像">
+                <div class="user-info">
+                    <span class="username">张管理员</span>
+                    <span class="user-role">超级管理员</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部导航 -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索机器人、任务或设备...">
+                </div>
+                <div class="top-bar-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="fullscreen-btn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1>机器人观察管理平台</h1>
+                    <div class="breadcrumb">
+                        <span>首页</span> / <span>仪表盘</span>
+                    </div>
+                </div>
+
+                <!-- 数据概览卡片 -->
+                <div class="overview-cards">
+                    <div class="card">
+                        <div class="card-icon bg-blue">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>在线机器人</h3>
+                            <span class="value">24</span>
+                            <span class="change positive"><i class="fas fa-arrow-up"></i> 3.2%</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-green">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>运行中任务</h3>
+                            <span class="value">18</span>
+                            <span class="change positive"><i class="fas fa-arrow-up"></i> 5.1%</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>今日告警</h3>
+                            <span class="value">5</span>
+                            <span class="change negative"><i class="fas fa-arrow-down"></i> 1.8%</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-purple">
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>平均电量</h3>
+                            <span class="value">78%</span>
+                            <span class="change negative"><i class="fas fa-arrow-down"></i> 2.4%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主图表区域 -->
+                <div class="main-charts">
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>机器人活动状态</h3>
+                            <div class="chart-actions">
+                                <button class="active">24小时</button>
+                                <button>7天</button>
+                                <button>30天</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>机器人类型分布</h3>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="typeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 机器人列表 -->
+                <div class="robot-list">
+                    <div class="list-header">
+                        <h3>机器人实时状态</h3>
+                        <div class="list-actions">
+                            <button class="btn primary"><i class="fas fa-plus"></i> 添加机器人</button>
+                            <button class="btn"><i class="fas fa-filter"></i> 筛选</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>名称</th>
+                                    <th>类型</th>
+                                    <th>状态</th>
+                                    <th>电量</th>
+                                    <th>当前位置</th>
+                                    <th>当前任务</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>RB-001</td>
+                                    <td>探索者-X1</td>
+                                    <td>巡检机器人</td>
+                                    <td><span class="status active">运行中</span></td>
+                                    <td>
+                                        <div class="battery-level">
+                                            <div class="progress" style="width: 85%"></div>
+                                            <span>85%</span>
+                                        </div>
+                                    </td>
+                                    <td>区域A-12区</td>
+                                    <td>设备巡检</td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RB-002</td>
+                                    <td>搬运者-M3</td>
+                                    <td>搬运机器人</td>
+                                    <td><span class="status warning">待命</span></td>
+                                    <td>
+                                        <div class="battery-level">
+                                            <div class="progress" style="width: 72%"></div>
+                                            <span>72%</span>
+                                        </div>
+                                    </td>
+                                    <td>仓库中心</td>
+                                    <td>无</td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RB-003</td>
+                                    <td>清洁者-C2</td>
+                                    <td>清洁机器人</td>
+                                    <td><span class="status active">运行中</span></td>
+                                    <td>
+                                        <div class="battery-level">
+                                            <div class="progress" style="width: 63%"></div>
+                                            <span>63%</span>
+                                        </div>
+                                    </td>
+                                    <td>办公区走廊</td>
+                                    <td>日常清洁</td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RB-004</td>
+                                    <td>守卫者-S5</td>
+                                    <td>安防机器人</td>
+                                    <td><span class="status danger">故障</span></td>
+                                    <td>
+                                        <div class="battery-level">
+                                            <div class="progress" style="width: 91%"></div>
+                                            <span>91%</span>
+                                        </div>
+                                    </td>
+                                    <td>南门入口</td>
+                                    <td>安全巡逻</td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RB-005</td>
+                                    <td>配送者-D4</td>
+                                    <td>配送机器人</td>
+                                    <td><span class="status active">运行中</span></td>
+                                    <td>
+                                        <div class="battery-level">
+                                            <div class="progress" style="width: 45%"></div>
+                                            <span>45%</span>
+                                        </div>
+                                    </td>
+                                    <td>3楼办公区</td>
+                                    <td>文件配送</td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
